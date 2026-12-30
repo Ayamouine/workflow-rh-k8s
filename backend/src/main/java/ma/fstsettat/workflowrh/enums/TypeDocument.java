@@ -1,0 +1,12 @@
+package ma.fstsettat.workflowrh.enums;
+
+public enum TypeDocument {
+    ATTESTATION_TRAVAIL,
+    ATTESTATION_SALAIRE,
+    CONGE_ANNUEL,
+    CONGE_EXCEPTIONNEL,
+    CONGE_MALADIE,
+    ORDRE_MISSION,
+    AUTORISATION_ABSENCE,
+    DOCUMENT_ADMINISTRATIF
+}

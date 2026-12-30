@@ -1,0 +1,179 @@
+/*
+ * Identité visuelle FST Settat — palette institutionnelle.
+ * Tokens partagés entre CSS global et composants MUI.
+ */
+:root {
+  /* Couleurs institutionnelles FST */
+  --fsts-blue: #0B4A8B;
+  --fsts-blue-dark: #082F5E;
+  --fsts-blue-light: #1A6CC8;
+  --fsts-teal: #0E8A6E;
+  --fsts-teal-light: #12B890;
+  --fsts-teal-dark: #096B55;
+  --fsts-gold: #D4A843;
+  --fsts-gold-light: #E8C96A;
+  --fsts-gold-dark: #B8912E;
+  --fsts-indigo: #071B36;
+
+  /* Surfaces & texte */
+  --fsts-bg: #F5F7FA;
+  --fsts-bg-alt: #EDF1F7;
+  --fsts-surface: #FFFFFF;
+  --fsts-text: #1A2332;
+  --fsts-text-muted: #5C6B7A;
+  --fsts-text-light: #8896A6;
+  --fsts-border: rgba(26, 35, 50, 0.08);
+  --fsts-border-hover: rgba(26, 35, 50, 0.15);
+
+  /* Statuts */
+  --fsts-success: #16803C;
+  --fsts-warning: #D97706;
+  --fsts-danger: #DC2626;
+  --fsts-info: #0284C7;
+
+  /* Rayons */
+  --fsts-radius-xs: 6px;
+  --fsts-radius-sm: 8px;
+  --fsts-radius-md: 12px;
+  --fsts-radius-lg: 16px;
+  --fsts-radius-xl: 20px;
+
+  /* Ombres */
+  --fsts-shadow-xs: 0 1px 2px rgba(7, 27, 54, 0.04);
+  --fsts-shadow-sm: 0 1px 3px rgba(7, 27, 54, 0.04), 0 4px 12px rgba(7, 27, 54, 0.05);
+  --fsts-shadow-md: 0 4px 12px rgba(7, 27, 54, 0.06), 0 12px 32px rgba(7, 27, 54, 0.07);
+  --fsts-shadow-lg: 0 8px 24px rgba(7, 27, 54, 0.08), 0 20px 56px rgba(7, 27, 54, 0.08);
+
+  /* Typographie */
+  --fsts-font-body: 'Inter', 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --fsts-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+html, body, #root { min-height: 100%; margin: 0; }
+body { min-height: 100vh; }
+
+#root {
+  font-family: var(--fsts-font-body);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--fsts-text);
+  background: var(--fsts-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+* { box-sizing: border-box; }
+
+/* Page shell */
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Surface card institutionnelle — effet verre sur le background FSTS global. */
+.glass-panel,
+.MuiPaper-root.glass-panel,
+.MuiCard-root.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(26, 35, 50, 0.1);
+  box-shadow: var(--fsts-shadow-sm);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Tableaux : fond plus opaque pour préserver la lisibilité sur l'image. */
+.MuiTableContainer-root.glass-panel {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* Fil d'or institutionnel */
+.fsts-gold-rule {
+  display: inline-block;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--fsts-gold), var(--fsts-gold-light));
+  border-radius: 2px;
+}
+
+/* Accessibilité : focus visible */
+:focus-visible {
+  outline: 2px solid var(--fsts-blue-light);
+  outline-offset: 2px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(7, 27, 54, 0.15); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(7, 27, 54, 0.25); }
+
+/* Transitions globales */
+.transition-all {
+  transition: all 0.2s ease;
+}
+
+/* Topbar institutionnelle */
+.fsts-topbar {
+  background: var(--fsts-indigo);
+  color: rgba(255,255,255,0.85);
+  font-size: 0.75rem;
+  padding: 4px 0;
+}
+
+/* Sidebar styles */
+.fsts-sidebar-header {
+  background: linear-gradient(135deg, var(--fsts-blue-dark) 0%, var(--fsts-blue) 100%);
+}
+
+.fsts-sidebar-item {
+  border-radius: var(--fsts-radius-sm);
+  transition: all 0.15s ease;
+}
+
+.fsts-sidebar-item:hover {
+  background: rgba(11, 74, 139, 0.06);
+}
+
+.fsts-sidebar-item.active {
+  background: rgba(11, 74, 139, 0.08);
+  color: var(--fsts-blue);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--fsts-gold);
+}
+
+/* Animation fade-in */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.3s ease-out forwards;
+}
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, var(--fsts-bg-alt) 25%, rgba(237, 241, 247, 0.6) 50%, var(--fsts-bg-alt) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: var(--fsts-radius-sm);
+}
+
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Notification badge pulse */
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.badge-pulse {
+  animation: badge-pulse 2s ease-in-out infinite;
+}
