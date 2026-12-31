@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: workflow-rh
+data:
+  SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/workflow_rh
+  APP_INIT_ADMIN_ENABLED: "true"
+  APP_RESETPASSWORD_FRONTENDURL: http://workflow-rh.local
