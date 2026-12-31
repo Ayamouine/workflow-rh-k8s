@@ -16,7 +16,7 @@ pipeline {
     stages {
         stage('Tests backend') {
             steps {
-                sh 'docker run --rm --volumes-from jenkins -v m2-cache:/root/.m2 -w "$WORKSPACE/backend" -e SPRING_PROFILES_ACTIVE=test maven:3.9-eclipse-temurin-17 mvn -B test'
+                sh 'docker run --rm --volumes-from jenkins -v m2-cache:/root/.m2 -w "$WORKSPACE/backend" -e SPRING_PROFILES_ACTIVE=test maven:3.9-eclipse-temurin-17 mvn -B test -DreuseForks=false -DreuseForks=false'
             }
             post {
                 always {
