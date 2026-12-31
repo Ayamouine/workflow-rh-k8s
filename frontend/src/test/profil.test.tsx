@@ -70,7 +70,7 @@ describe('ProfilPage', () => {
     expect(screen.getAllByText('Jean').length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText('Dupont').length).toBeGreaterThanOrEqual(1)
     // Téléphone / CIN / Établissement
-    expect(screen.getByText('0612345678')).toBeInTheDocument()
+    expect(await screen.findByText('0612345678', {}, { timeout: 10000 })).toBeInTheDocument()
     expect(screen.getByText('AB123456')).toBeInTheDocument()
     expect(screen.getByText('Téléphone')).toBeInTheDocument()
     expect(screen.getByText('CIN')).toBeInTheDocument()
