@@ -31,18 +31,23 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret
           env:
-            - name: SPRING_DATASOURCE_URL
-              value: jdbc:mysql://db:3306/workflow_rh
             - name: SPRING_DATASOURCE_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: db-secret
                   key: MARIADB_ROOT_PASSWORD
-            - name: APP_INIT_ADMIN_ENABLED
-              value: "true"
-            - name: APP_RESETPASSWORD_FRONTENDURL
-              value: http://localhost:3000
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          
           volumeMounts:
             - name: uploads
               mountPath: /app/uploads
