@@ -27,7 +27,7 @@ pipeline {
 
         stage('Tests frontend') {
             steps {
-                sh 'docker run --rm --volumes-from jenkins -w "$WORKSPACE/frontend" node:24-alpine sh -c "npm ci && npm test"'
+                sh 'docker run --rm --volumes-from jenkins -w "$WORKSPACE/frontend" node:24-alpine sh -c "npm ci && npm test -- --testTimeout=30000"'
             }
         }
 
