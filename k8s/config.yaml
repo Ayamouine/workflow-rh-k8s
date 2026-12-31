@@ -7,3 +7,12 @@ data:
   SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/workflow_rh
   APP_INIT_ADMIN_ENABLED: "true"
   APP_RESETPASSWORD_FRONTENDURL: http://workflow-rh.local
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-secret
+  namespace: workflow-rh
+type: Opaque
+stringData:
+  JWT_SECRET: changez-cette-cle-secrete-de-32-caracteres-minimum
